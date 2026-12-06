@@ -120,6 +120,10 @@ class Expanded(Gtk.Box):
             self._build_screen_time_page()
         self._build_features_page()
         self._build_home_page()
+        if self.system is not None:
+            self.system.connect("changed", self._on_system_changed)
+        if hasattr(self.media, "connect"):
+            self.media.connect("changed", self._sync_mochi_media)
         self.page_stack.connect(
             "notify::visible-child-name",
             lambda *_: self._sync_pos_timer())
@@ -1919,6 +1923,9 @@ class Expanded(Gtk.Box):
         state = str(activity.get("state") or "working").replace("-", " ").title()
         self.home_status.set_label(f"{title} · {state}")
 
+    def _on_system_changed(self, _service, cpu: int, ram: int, _ram_gib: float):
+        self.home_mochi.set_system_load(cpu, ram)
+
     def _refresh_home_status(self) -> None:
         player = self.media.active
         if player is not None:
@@ -1932,6 +1939,12 @@ class Expanded(Gtk.Box):
     def refresh_media(self):
         self.refresh_music()
         self._refresh_home_status()
+        self._sync_mochi_media()
+
+    def _sync_mochi_media(self, *_args):
+        player = getattr(self.media, "active", None)
+        self.home_mochi.set_dancing(
+            player is not None and player.status == "Playing")
 
     def refresh_battery(self):
         if not self.power.available:

@@ -10,6 +10,7 @@ from linux_notch.ui.mochi import (
     mood_for_activity,
     seasonal_outfit,
     sound_for_activity,
+    _pulse,
 )
 
 
@@ -58,6 +59,32 @@ class MochiTests(unittest.TestCase):
                     surface = cairo.ImageSurface(cairo.FORMAT_ARGB32, 58, 55)
                     draw_mochi(cairo.Context(surface), 58, 55, mood, outfit, 0.8)
                     surface.flush()
+
+    def test_animation_inputs_change_the_rendered_character(self):
+        def render(**animation):
+            surface = cairo.ImageSurface(cairo.FORMAT_ARGB32, 112, 94)
+            draw_mochi(cairo.Context(surface), 112, 94, phase=0.4, **animation)
+            surface.flush()
+            return bytes(surface.get_data())
+
+        idle = render()
+        for animation in (
+            {"look_x": 1.0, "look_y": -0.5},
+            {"blink": 1.0},
+            {"greeting": 1.0},
+            {"celebration": 1.0},
+            {"stress": 1.0, "heat": 1.0, "fullness": 1.0},
+            {"dance": 1.0},
+        ):
+            with self.subTest(animation=animation):
+                self.assertNotEqual(render(**animation), idle)
+
+    def test_animation_envelopes_are_bounded_and_expire(self):
+        self.assertEqual(_pulse(10.0, 0.0, 1.0), 0.0)
+        self.assertEqual(_pulse(9.0, 10.0, 1.0), 0.0)
+        self.assertAlmostEqual(_pulse(10.5, 10.0, 1.0), 1.0)
+        self.assertEqual(_pulse(11.0, 10.0, 1.0), 0.0)
+        self.assertEqual(_pulse(10.0, 10.0, 0.0), 0.0)
 
 
 if __name__ == "__main__":

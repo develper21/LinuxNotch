@@ -2,9 +2,11 @@
 
 from __future__ import annotations
 
+import math
 import time
 from datetime import datetime
 
+import cairo
 import gi
 
 gi.require_version("Gtk", "4.0")
@@ -48,6 +50,91 @@ def format_pill_status(now: datetime, clock_24h: bool, power=None,
 
     time_format = "%H:%M" if clock_24h else "%I:%M %p"
     return f"{now.strftime(time_format)} · {now.strftime('%b %d')}"
+
+
+class UpdateIndicator(Gtk.DrawingArea):
+    def __init__(self):
+        super().__init__()
+        self.set_content_width(18)
+        self.set_content_height(18)
+        self.set_size_request(18, 18)
+        self.set_valign(Gtk.Align.CENTER)
+        self.set_tooltip_text("Linux Notch update status")
+        self._state = "idle"
+        self._progress = 0.0
+        self._version: str | None = None
+        self._message: str | None = None
+        self.set_draw_func(self._draw)
+        click = Gtk.GestureClick()
+        click.set_propagation_phase(Gtk.PropagationPhase.CAPTURE)
+        click.connect("pressed", self._block_click)
+        self.add_controller(click)
+        self.set_visible(False)
+
+    def set_update_state(
+        self,
+        state: str,
+        version: str | None,
+        progress: float,
+        message: str | None,
+    ) -> None:
+        self._state = state
+        self._version = version
+        self._progress = min(1.0, max(0.0, progress))
+        self._message = message
+        self.set_visible(state != "idle")
+        if state == "available":
+            tooltip = f"Linux Notch v{version} update available. Use the tray menu to update."
+        elif state == "downloading":
+            tooltip = f"Downloading Linux Notch v{version}: {round(self._progress * 100)}%"
+        elif state == "downloaded":
+            tooltip = f"Linux Notch v{version} downloaded. Restart to install."
+        elif state == "error":
+            tooltip = f"Linux Notch update failed: {message or 'download error'}"
+        else:
+            tooltip = "Linux Notch update status"
+        self.set_tooltip_text(tooltip)
+        self.queue_draw()
+
+    def _block_click(self, gesture, _presses: int, _x: float, _y: float) -> None:
+        gesture.set_state(Gtk.EventSequenceState.CLAIMED)
+
+    def _draw(self, _area, cr, width: int, height: int) -> None:
+        center_x, center_y = width / 2, height / 2
+        if self._state in {"downloading", "downloaded", "error"}:
+            cr.set_line_width(1.8)
+            cr.set_line_cap(cairo.LINE_CAP_ROUND)
+            cr.set_source_rgba(0.18, 0.22, 0.20, 0.85)
+            cr.arc(center_x, center_y, 7.2, 0, math.tau)
+            cr.stroke()
+            progress = 1.0 if self._state == "downloaded" else self._progress
+            if self._state == "error":
+                cr.set_source_rgb(0.92, 0.25, 0.28)
+                progress = 1.0
+            else:
+                cr.set_source_rgb(0.22, 0.82, 0.48)
+            if progress > 0:
+                cr.arc(
+                    center_x,
+                    center_y,
+                    7.2,
+                    -math.pi / 2,
+                    -math.pi / 2 + math.tau * progress,
+                )
+                cr.stroke()
+
+        cr.set_source_rgb(0.95, 0.24, 0.27)
+        cr.set_line_width(2.0)
+        cr.set_line_cap(cairo.LINE_CAP_ROUND)
+        cr.set_line_join(cairo.LINE_JOIN_ROUND)
+        cr.move_to(center_x, 3.2)
+        cr.line_to(center_x, 10.1)
+        cr.move_to(center_x - 3.0, 7.6)
+        cr.line_to(center_x, 10.6)
+        cr.line_to(center_x + 3.0, 7.6)
+        cr.move_to(center_x - 4.0, 13.1)
+        cr.line_to(center_x + 4.0, 13.1)
+        cr.stroke()
 
 
 class Pill(Gtk.Box):
@@ -95,6 +182,7 @@ class Pill(Gtk.Box):
         )
         self.center.add_named(self.equalizer, "equalizer")
         self.center.set_visible_child_name("status")
+        self.update_indicator = UpdateIndicator()
         self.launcher = Gtk.Button()
         self.launcher.add_css_class("launcher-button")
         self.launcher.set_icon_name("view-grid-symbolic")
@@ -102,6 +190,7 @@ class Pill(Gtk.Box):
 
         self.append(self.mochi)
         self.append(self.center)
+        self.append(self.update_indicator)
         self.append(self.launcher)
         self.connect("map", lambda *_: self._on_map())
         self.connect("unmap", lambda *_: self._on_unmap())
@@ -162,6 +251,7 @@ class Pill(Gtk.Box):
     def _on_system_changed(self, _service, cpu: int, ram: int, _ram_gib: float):
         self._cpu_percent = cpu
         self._ram_percent = ram
+        self.mochi.set_system_load(cpu, ram)
         self._refresh_status()
 
     def _start_status_timer(self) -> None:
@@ -200,6 +290,7 @@ class Pill(Gtk.Box):
     def refresh_media(self) -> None:
         player = getattr(self.media, "active", None)
         status = player.status if player is not None else "Stopped"
+        self.mochi.set_dancing(status == "Playing")
         self.equalizer.set_artwork(
             player.art_path if player is not None else None)
         show_equalizer = self.equalizer.set_playback_status(status)
@@ -303,3 +394,13 @@ class Pill(Gtk.Box):
 
     def show_activity(self, activity: dict | None):
         self.mochi.show_activity(activity)
+
+    def set_update_state(
+        self,
+        state: str,
+        version: str | None,
+        progress: float,
+        message: str | None,
+    ) -> None:
+        self.update_indicator.set_update_state(
+            state, version, progress, message)

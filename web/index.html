@@ -1,0 +1,411 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#191716">
+    <meta name="description" content="Linux Notch brings a thoughtful desktop island, quick controls, local music, and live activities to your Linux desktop.">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Linux Notch — a little more life for Linux">
+    <meta property="og:description" content="A native desktop island for the things you do every day.">
+    <title>Linux Notch — a little more life for Linux</title>
+    <link rel="icon" href="favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="styles.css">
+    <script src="script.js" defer></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    <div class="announcement">
+      <span class="announcement-dot" aria-hidden="true"></span>
+      <span>Linux Notch <span class="announcement-version">0.2.0</span> is here</span>
+      <a href="https://github.com/develper21/LinuxNotch/releases/latest" target="_blank" rel="noreferrer">
+        Explore the release
+        <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M8 3l5 5-5 5"/></svg>
+      </a>
+    </div>
+
+    <header class="site-header">
+      <div class="header-inner">
+        <a class="brand" href="#top" aria-label="Linux Notch home">
+          <span class="brand-mark" aria-hidden="true"><i></i><i></i></span>
+          <span>linux<span class="brand-slash">/</span>notch</span>
+        </a>
+
+        <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-nav">
+          <span class="menu-toggle-lines" aria-hidden="true"></span>
+          <span class="sr-only">Toggle navigation</span>
+        </button>
+
+        <nav class="primary-nav" id="primary-nav" aria-label="Main navigation">
+          <a href="#features">Features</a>
+          <a href="#experience">The experience</a>
+          <a href="#install">Get started</a>
+          <a href="#faq">FAQ</a>
+        </nav>
+
+        <a class="button button-small button-gold header-cta" href="https://github.com/develper21/LinuxNotch/releases/latest" target="_blank" rel="noreferrer">
+          Get Linux Notch
+          <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M8 3l5 5-5 5"/></svg>
+        </a>
+      </div>
+    </header>
+
+    <main id="main">
+      <section class="hero section-dark" id="top">
+        <div class="hero-glow" aria-hidden="true"></div>
+        <div class="hero-inner page-width">
+          <div class="hero-copy">
+            <p class="eyebrow"><span class="eyebrow-line"></span> A desktop, with a little more life</p>
+            <h1>Your Linux desktop.<br><span>More in the moment.</span></h1>
+            <p class="hero-description">
+              A small, thoughtful island for music, quick glances, and the little
+              things that keep your day moving.
+            </p>
+            <div class="hero-actions">
+              <a class="button button-gold" href="https://github.com/develper21/LinuxNotch/releases/latest" target="_blank" rel="noreferrer">
+                Download for Linux
+                <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M8 3l5 5-5 5"/></svg>
+              </a>
+              <a class="text-link" href="#experience">
+                Take a closer look
+                <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 3v10M3 8l5 5 5-5"/></svg>
+              </a>
+            </div>
+            <div class="hero-meta">
+              <span><span class="meta-check">✓</span> Native GTK4 app</span>
+              <span class="meta-divider" aria-hidden="true"></span>
+              <span>Made for Linux</span>
+              <span class="meta-divider" aria-hidden="true"></span>
+              <span>Open source</span>
+            </div>
+          </div>
+
+          <div class="hero-art" aria-label="Illustration of the Linux Notch desktop island">
+            <div class="art-orbit orbit-one" aria-hidden="true"></div>
+            <div class="art-orbit orbit-two" aria-hidden="true"></div>
+            <div class="art-spark spark-one" aria-hidden="true">✳</div>
+            <div class="art-spark spark-two" aria-hidden="true">✳</div>
+            <div class="desktop-window">
+              <div class="desktop-topline">
+                <div class="window-dots" aria-hidden="true"><i></i><i></i><i></i></div>
+                <span class="desktop-date">LINUX DESKTOP · 10:42 AM</span>
+                <div class="desktop-status" aria-label="Desktop status">
+                  <span class="status-wifi" aria-hidden="true"></span>
+                  <span class="status-volume" aria-hidden="true"></span>
+                  <span class="status-battery" aria-hidden="true"></span>
+                </div>
+              </div>
+              <div class="desktop-scene">
+                <div class="scene-label scene-label-left">YOUR DESKTOP</div>
+                <div class="scene-label scene-label-right">A LITTLE MORE HUMAN</div>
+                <div class="scene-sun" aria-hidden="true"></div>
+                <div class="scene-hill hill-back" aria-hidden="true"></div>
+                <div class="scene-hill hill-front" aria-hidden="true"></div>
+                <div class="desktop-widget widget-clock">
+                  <span class="widget-kicker">A MOMENT TO RESET</span>
+                  <strong>10<span>:</span>42</strong>
+                  <span class="widget-subline">A good moment to begin.</span>
+                </div>
+                <div class="desktop-island">
+                  <div class="island-brand" aria-hidden="true">
+                    <span class="island-spark"></span>
+                  </div>
+                  <div class="island-track">
+                    <span class="island-kicker">NOW PLAYING</span>
+                    <strong>Soft Focus</strong>
+                    <span class="island-artist">Evening Assembly</span>
+                  </div>
+                  <div class="island-equalizer" aria-hidden="true">
+                    <i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+                  </div>
+                  <button class="island-play" type="button" aria-label="Pause preview" aria-pressed="true">
+                    <svg class="pause-icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 3.5v9M11 3.5v9"/></svg>
+                    <svg class="play-icon" viewBox="0 0 16 16" aria-hidden="true"><path d="m5 3 8 5-8 5z"/></svg>
+                  </button>
+                </div>
+                <div class="desktop-toast">
+                  <span class="toast-mark" aria-hidden="true">N</span>
+                  <span><strong>All caught up.</strong><small>Your day, at a glance.</small></span>
+                  <span class="toast-time">now</span>
+                </div>
+                <div class="scene-footnote"><span></span> A quieter kind of multitasking</div>
+              </div>
+            </div>
+            <div class="art-caption"><span class="caption-dot"></span> A little island, right where you need it.</div>
+          </div>
+        </div>
+
+        <div class="hero-bottom page-width">
+          <span>BUILT FOR THE FLOW OF YOUR DESKTOP</span>
+          <div class="hero-capabilities">
+            <span>Music</span><i></i><span>Quick glances</span><i></i><span>Live activities</span><i></i><span>Daily tools</span>
+          </div>
+        </div>
+      </section>
+
+      <section class="intro section-paper">
+        <div class="page-width intro-inner">
+          <p class="eyebrow eyebrow-dark"><span class="eyebrow-line"></span> Less app-switching. More staying in it.</p>
+          <p class="intro-statement">
+            The little things you need,<br>
+            <span>without leaving what you're doing.</span>
+          </p>
+          <p class="intro-note">
+            Linux Notch brings useful moments into one calm, compact place —
+            designed to feel at home on your desktop.
+          </p>
+        </div>
+      </section>
+
+      <section class="features section-paper" id="features">
+        <div class="page-width">
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow eyebrow-dark"><span class="eyebrow-line"></span> Small island. Lots of useful.</p>
+              <h2>More room for your<br><span>kind of flow.</span></h2>
+            </div>
+            <p class="section-lede">A handful of thoughtful tools, close by when you need them and out of the way when you don't.</p>
+          </div>
+
+          <div class="feature-grid">
+            <article class="feature-card feature-card-wide feature-card-ink">
+              <div class="feature-card-content">
+                <span class="feature-index">01 / IN THE MOMENT</span>
+                <h3>Your music,<br>right in the rhythm.</h3>
+                <p>Keep local playback close with artwork, useful controls, and an equalizer that follows the beat.</p>
+                <a class="feature-link" href="#experience">See the details <span aria-hidden="true">↗</span></a>
+              </div>
+              <div class="music-visual" aria-hidden="true">
+                <div class="vinyl-record"><div class="vinyl-label"></div></div>
+                <div class="music-bars"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+                <span class="music-note note-one">♪</span>
+                <span class="music-note note-two">♫</span>
+              </div>
+              <span class="card-corner-mark" aria-hidden="true">L/N</span>
+            </article>
+
+            <article class="feature-card feature-card-glance">
+              <span class="feature-index">02 / QUICK GLANCES</span>
+              <div class="glance-icon icon-sun" aria-hidden="true"><span></span></div>
+              <h3>Know what's up.</h3>
+              <p>Clock, battery, weather, CPU and memory — a quick look, not another dashboard.</p>
+              <div class="glance-readout" aria-hidden="true">
+                <span>14:32</span><i></i><span>68%</span><i></i><span>21°</span>
+              </div>
+            </article>
+
+            <article class="feature-card feature-card-activity">
+              <span class="feature-index">03 / LIVE ACTIVITIES</span>
+              <div class="activity-symbol" aria-hidden="true"><span></span><span></span><span></span></div>
+              <h3>Keep the thread.</h3>
+              <p>Surface small, useful updates from apps through a simple, versioned D-Bus activity API.</p>
+              <div class="activity-chip"><span class="activity-pulse"></span> Build finished <span class="chip-time">just now</span></div>
+            </article>
+
+            <article class="feature-card feature-card-tools">
+              <span class="feature-index">04 / YOUR EVERYDAY</span>
+              <div class="tools-orbit" aria-hidden="true"><span>✓</span><i></i><b></b></div>
+              <h3>Room for the rest.</h3>
+              <p>To-dos, a stopwatch, screen time, clipboard history and more — ready when you are.</p>
+              <div class="tool-tags"><span>FOCUS</span><span>PLAN</span><span>RESET</span></div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="experience section-dark" id="experience">
+        <div class="page-width experience-inner">
+          <div class="experience-copy">
+            <p class="eyebrow"><span class="eyebrow-line"></span> Made to feel like yours</p>
+            <h2>A small pause<br>in a <span>busy day.</span></h2>
+            <p class="experience-lede">
+              A glance, a quick action, then right back to what matters.
+              Linux Notch keeps its footprint light and its useful bits close.
+            </p>
+            <div class="experience-points">
+              <div class="experience-point">
+                <span class="point-number">01</span>
+                <span><strong>Settles into your desktop</strong><small>Choose the available window path for your session.</small></span>
+              </div>
+              <div class="experience-point">
+                <span class="point-number">02</span>
+                <span><strong>Opens up when you ask</strong><small>One quick gesture takes you from glance to tools.</small></span>
+              </div>
+              <div class="experience-point">
+                <span class="point-number">03</span>
+                <span><strong>Keeps your data on your machine</strong><small>Local-first tools, with optional services you control.</small></span>
+              </div>
+            </div>
+            <a class="text-link text-link-gold" href="https://github.com/develper21/LinuxNotch" target="_blank" rel="noreferrer">
+              Explore the project on GitHub
+              <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M8 3l5 5-5 5"/></svg>
+            </a>
+          </div>
+
+          <div class="experience-visual">
+            <div class="visual-glow" aria-hidden="true"></div>
+            <div class="expanded-panel">
+              <div class="panel-top">
+                <span class="panel-brand"><span class="brand-mark mini-mark" aria-hidden="true"><i></i><i></i></span> Linux Notch</span>
+                <span class="panel-time">14:32 <i></i> 21°</span>
+              </div>
+              <div class="panel-welcome">
+                <span class="welcome-kicker">RIGHT NOW</span>
+                <strong>Make yourself<br>at home.</strong>
+                <span class="welcome-spark" aria-hidden="true">✳</span>
+              </div>
+              <div class="panel-now-playing">
+                <div class="album-art" aria-hidden="true"><span></span><i></i></div>
+                <div class="album-copy"><small>NOW PLAYING</small><strong>Soft Focus</strong><span>Evening Assembly</span></div>
+                <div class="album-controls" aria-hidden="true"><span>‹</span><b>Ⅱ</b><span>›</span></div>
+              </div>
+              <div class="panel-shortcuts">
+                <span><i class="shortcut-icon shortcut-check">✓</i>To-do</span>
+                <span><i class="shortcut-icon shortcut-clock">◷</i>Timer</span>
+                <span><i class="shortcut-icon shortcut-chart">▥</i>Screen time</span>
+              </div>
+              <div class="panel-footer"><span>YOUR DESKTOP, IN FLOW</span><span>•••</span></div>
+            </div>
+            <div class="visual-note note-top"><span class="note-dash"></span> Expand for more</div>
+            <div class="visual-note note-bottom"><span class="note-pip"></span> Thoughtful by design</div>
+          </div>
+        </div>
+      </section>
+
+      <section class="principles section-paper">
+        <div class="page-width principles-inner">
+          <p class="eyebrow eyebrow-dark"><span class="eyebrow-line"></span> Linux, the way it should feel</p>
+          <div class="principles-grid">
+            <article><span class="principle-symbol">⌘</span><h3>Native at heart.</h3><p>Built with GTK4 and designed for the shape of a Linux desktop.</p></article>
+            <article><span class="principle-symbol principle-local">◎</span><h3>Yours to shape.</h3><p>Local-first features. Optional connections only when you choose them.</p></article>
+            <article><span class="principle-symbol principle-open">↗</span><h3>Open by nature.</h3><p>Explore the code, follow development, and make it your own.</p></article>
+          </div>
+        </div>
+      </section>
+
+      <section class="install section-gold" id="install">
+        <div class="page-width install-inner">
+          <div class="install-copy">
+            <p class="eyebrow eyebrow-dark"><span class="eyebrow-line"></span> Your desktop is waiting</p>
+            <h2>Make a little<br><span>room for more.</span></h2>
+            <p>Download the latest release or install from source. Start with the guide that fits your setup.</p>
+            <a class="button button-dark" href="https://github.com/develper21/LinuxNotch/releases/latest" target="_blank" rel="noreferrer">
+              Browse latest release
+              <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M8 3l5 5-5 5"/></svg>
+            </a>
+            <p class="install-note"><span class="note-check">✓</span> Debian package and source archive available</p>
+          </div>
+
+          <div class="install-card">
+            <div class="install-card-top">
+              <div>
+                <span class="code-kicker">GETTING STARTED</span>
+                <h3>Pick your path.</h3>
+              </div>
+              <span class="terminal-mark" aria-hidden="true">$_</span>
+            </div>
+            <div class="install-tabs" role="tablist" aria-label="Installation method">
+              <button class="install-tab is-active" type="button" role="tab" id="tab-debian" aria-selected="true" aria-controls="install-panel" data-install="debian">Debian / Ubuntu</button>
+              <button class="install-tab" type="button" role="tab" id="tab-source" aria-selected="false" aria-controls="install-panel" data-install="source" tabindex="-1">From source</button>
+            </div>
+            <div class="install-panel" id="install-panel" role="tabpanel" aria-labelledby="tab-debian">
+              <div class="code-window">
+                <div class="code-window-top"><span><i></i><i></i><i></i></span><small>TERMINAL</small></div>
+                <pre><code id="install-command"># Download the latest .deb from Releases
+sudo apt install ./linux-notch_*.deb</code></pre>
+              </div>
+              <button class="copy-button" type="button" id="copy-command">
+                <svg viewBox="0 0 16 16" aria-hidden="true"><rect x="5" y="5" width="8" height="9" rx="1"/><path d="M10 5V3H3v9h2"/></svg>
+                <span>Copy command</span>
+              </button>
+            </div>
+            <p class="install-footnote">Check requirements and desktop notes in the project README.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="compatibility section-dark">
+        <div class="page-width compatibility-inner">
+          <div>
+            <p class="eyebrow"><span class="eyebrow-line"></span> Linux is many desktops</p>
+            <h2>Fits into your<br><span>kind of Linux.</span></h2>
+          </div>
+          <div class="compatibility-copy">
+            <p>Linux Notch includes integration paths for layer-shell, GNOME Shell, and X11, plus a floating-window fallback. The best fit depends on your desktop session.</p>
+            <a class="text-link text-link-gold" href="https://github.com/develper21/LinuxNotch/blob/main/docs/platform-support.md" target="_blank" rel="noreferrer">
+              Read the desktop support notes
+              <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M8 3l5 5-5 5"/></svg>
+            </a>
+            <div class="desktop-tags" aria-label="Desktop integration paths">
+              <span>GTK4</span><span>Wayland</span><span>X11</span><span>GNOME</span><span>KDE</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="faq section-paper" id="faq">
+        <div class="page-width faq-inner">
+          <div class="faq-heading">
+            <p class="eyebrow eyebrow-dark"><span class="eyebrow-line"></span> Good to know</p>
+            <h2>A few things<br><span>you might wonder.</span></h2>
+            <p>Still curious? The project README has the deeper details.</p>
+            <a class="feature-link" href="https://github.com/develper21/LinuxNotch#readme" target="_blank" rel="noreferrer">Read the README <span aria-hidden="true">↗</span></a>
+          </div>
+          <div class="faq-list">
+            <details>
+              <summary>What is Linux Notch?</summary>
+              <p>A native GTK4 desktop island that brings media controls, system glances, live activities, and everyday tools into one compact interface.</p>
+            </details>
+            <details>
+              <summary>Which Linux desktops does it work with?</summary>
+              <p>It has integration paths for several Linux desktop sessions. Placement and panel behavior vary by compositor, so check the platform support notes for current limitations.</p>
+            </details>
+            <details>
+              <summary>Does it send my data to a server?</summary>
+              <p>Most features work locally. Optional services such as weather or Gmail connect only when configured; clipboard history is local and paused by default.</p>
+            </details>
+            <details>
+              <summary>How do updates work?</summary>
+              <p>Supported installed builds check GitHub Releases. Choose Update in the tray menu to download; the update is applied with PolicyKit the next time the app starts.</p>
+            </details>
+            <details>
+              <summary>Can I contribute or inspect the code?</summary>
+              <p>Yes. Linux Notch is open source. Visit the repository for the code, contribution guide, issue tracker, and release notes.</p>
+            </details>
+          </div>
+        </div>
+      </section>
+
+      <section class="closing section-dark">
+        <div class="closing-glow" aria-hidden="true"></div>
+        <div class="page-width closing-inner">
+          <span class="closing-mark" aria-hidden="true"><i></i><i></i></span>
+          <p class="eyebrow"><span class="eyebrow-line"></span> A little more in your day</p>
+          <h2>Stay in your<br><span>own kind of flow.</span></h2>
+          <a class="button button-gold" href="https://github.com/develper21/LinuxNotch/releases/latest" target="_blank" rel="noreferrer">
+            Get Linux Notch
+            <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M8 3l5 5-5 5"/></svg>
+          </a>
+          <span class="closing-caption">Made for Linux. Made to feel like yours.</span>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer section-dark">
+      <div class="page-width footer-inner">
+        <a class="brand footer-brand" href="#top">
+          <span class="brand-mark" aria-hidden="true"><i></i><i></i></span>
+          <span>linux<span class="brand-slash">/</span>notch</span>
+        </a>
+        <p>A little more life for your Linux desktop.</p>
+        <div class="footer-links">
+          <a href="https://github.com/develper21/LinuxNotch" target="_blank" rel="noreferrer">GitHub</a>
+          <a href="https://github.com/develper21/LinuxNotch/releases" target="_blank" rel="noreferrer">Releases</a>
+          <a href="https://github.com/develper21/LinuxNotch/blob/main/SECURITY.md" target="_blank" rel="noreferrer">Security</a>
+        </div>
+        <span class="footer-copy">© <span id="current-year">2026</span> Linux Notch contributors</span>
+      </div>
+    </footer>
+  </body>
+</html>

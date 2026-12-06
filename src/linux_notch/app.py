@@ -52,7 +52,9 @@ from linux_notch.services.network import NetworkService  # noqa: E402
 from linux_notch.services.notify import NotifyService  # noqa: E402
 from linux_notch.services.power import PowerService  # noqa: E402
 from linux_notch.services.screen_time import ScreenTimeService  # noqa: E402
+from linux_notch.services.status_notifier import StatusNotifier  # noqa: E402
 from linux_notch.services.system import SystemService  # noqa: E402
+from linux_notch.services.updater import UpdateService, apply_pending_update  # noqa: E402
 from linux_notch.services.weather import WeatherService  # noqa: E402
 from linux_notch.services.sounds import play_sound  # noqa: E402
 from linux_notch.ui.island import Island  # noqa: E402
@@ -74,6 +76,8 @@ class LostIsland(Adw.Application):
         self._css_provider: Gtk.CssProvider | None = None
         self._backend = None
         self._activity_service: ActivityDBusService | None = None
+        self._status_notifier: StatusNotifier | None = None
+        self._updater: UpdateService | None = None
         self.mail_service = MailService()
         self.screen_time = ScreenTimeService()
         toggle_terminal = Gio.SimpleAction.new("toggle-terminal", None)
@@ -137,6 +141,11 @@ class LostIsland(Adw.Application):
     def do_activate(self):
         if self.win:
             return
+        if apply_pending_update():
+            os.execv(
+                sys.executable,
+                [sys.executable, "-m", "linux_notch", *sys.argv[1:]],
+            )
         self.hold()  # stay alive across island rebuilds
         self.cfg = config.load()
         config.write_default()
@@ -149,6 +158,64 @@ class LostIsland(Adw.Application):
         self._build_services()
         self._sync_screen_time()
         self._build_window()
+        self._start_status_notifier()
+        self._start_updater()
+
+    def _start_status_notifier(self) -> None:
+        if self._status_notifier is not None:
+            return
+        self._status_notifier = StatusNotifier(
+            on_open=self.open_main_window,
+            on_preferences=self.open_settings,
+            on_about=self.show_about,
+            on_update=self.start_update_download,
+            on_quit=self.quit,
+        )
+        try:
+            self._status_notifier.start()
+        except RuntimeError as error:
+            logger.warning("Desktop tray icon unavailable: %s", error)
+            self._status_notifier = None
+
+    def _start_updater(self) -> None:
+        self._updater = UpdateService(self._on_update_state)
+        self._updater.start()
+
+    def _on_update_state(
+        self,
+        state: str,
+        version: str | None,
+        progress: float,
+        message: str | None,
+    ) -> None:
+        if self.island is not None:
+            self.island.pill.set_update_state(
+                state, version, progress, message)
+        if self._status_notifier is not None:
+            self._status_notifier.set_update_state(state, version, progress)
+
+    def start_update_download(self) -> None:
+        if self._updater is not None:
+            self._updater.start_download()
+
+    def open_main_window(self) -> None:
+        if self.win is None:
+            self.do_activate()
+        if self.win is not None:
+            self.win.present()
+        if self.island is not None:
+            self.island.expand()
+
+    def show_about(self) -> None:
+        dialog = Gtk.AboutDialog(
+            transient_for=self.win,
+            modal=True,
+            program_name="Linux Notch",
+            version=__version__,
+            comments="A native dynamic island for your Linux desktop.",
+            license_type=Gtk.License.MIT_X11,
+        )
+        dialog.present()
 
     def _on_activities_changed(self, activities):
         if self.island:
@@ -333,6 +400,12 @@ class LostIsland(Adw.Application):
             isl.expanded.refresh_bluetooth("", False, -1)
 
     def do_shutdown(self):
+        if self._updater:
+            self._updater.stop()
+            self._updater = None
+        if self._status_notifier:
+            self._status_notifier.stop()
+            self._status_notifier = None
         if self.clipboard:
             self.clipboard.set_recording(False)
         if self.island:

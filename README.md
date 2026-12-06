@@ -41,6 +41,10 @@ Project policies: [Contributing](CONTRIBUTING.md) ·
   microphone or saves audio; choose Real (beta) or Synthetic in Settings.
 - `systemd --user` autostart, desktop entry, Debian package build, and an Arch
   local PKGBUILD.
+- A StatusNotifier tray icon with Open, Preferences, About, and Quit actions on
+  desktops that provide a StatusNotifier host (such as KDE Plasma). GNOME Shell
+  may require an AppIndicator/legacy tray extension to show third-party tray
+  icons.
 - Claude usage access is opt-in; its credential/API path is not started by
   default.
 
@@ -153,6 +157,21 @@ PYTHONPATH=src python3 -m linux_notch --version
 Or install using `sudo bash packaging/install.sh`. The app uses
 `~/.config/linux-notch/` and `~/.cache/linux-notch/`; it does not migrate or
 modify Lost Island configuration.
+
+### Updates
+
+Installed source builds and Debian packages check GitHub Releases for a newer
+stable version. When one is available, the tray menu shows an Update action;
+the red download indicator in the pill is informational and does not start a
+download when clicked. Choosing Update downloads and verifies the package.
+The update is applied with PolicyKit the next time Linux Notch starts. If
+authorization is cancelled, the current version starts and the staged update
+can be applied on a later launch. Arch packages and development checkouts do
+not use this updater.
+
+Maintainers publish an update by tagging a release with the matching
+`pyproject.toml` version (for example `v0.2.0`). The release workflow attaches
+the Debian package, source archive, and `SHA256SUMS` manifest.
 
 ### GNOME Shell
 

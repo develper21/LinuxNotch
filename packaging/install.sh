@@ -19,10 +19,11 @@ fi
 if command -v pacman >/dev/null; then
   pacman -S --noconfirm --needed python python-gobject python-cairo gtk4 \
     libadwaita libpulse gstreamer gst-plugins-base gst-plugins-good \
-    gst-plugin-pulse libsecret gnome-keyring gtk4-layer-shell vte4
+    gst-plugin-pulse libsecret gnome-keyring gtk4-layer-shell vte4 polkit
 elif command -v apt-get >/dev/null; then
   apt-get install -y python3 python3-gi python3-gi-cairo python3-cairo \
     gir1.2-gtk-4.0 gir1.2-adw-1 gir1.2-secret-1 gnome-keyring \
+    policykit-1 \
     pulseaudio-utils libgtk4-layer-shell0 \
     gir1.2-vte-3.91 libvte-2.91-gtk4-0 gir1.2-gstreamer-1.0 \
     gstreamer1.0-plugins-base gstreamer1.0-plugins-good \
@@ -31,7 +32,7 @@ elif command -v dnf >/dev/null; then
   dnf install -y python3 python3-gobject python3-cairo gtk4 libadwaita \
     libsecret gnome-keyring pulseaudio-utils gstreamer1 \
     gstreamer1-plugins-base \
-    gstreamer1-plugins-good gtk4-layer-shell vte291-gtk4
+    gstreamer1-plugins-good gtk4-layer-shell vte291-gtk4 polkit
 else
   say "install Python 3.11+, PyGObject, GTK4, libadwaita, VTE GTK4, and PulseAudio utilities first"
 fi
@@ -41,6 +42,8 @@ install -d "$PREFIX/lib/linux-notch" "$PREFIX/bin"
 rm -rf "$PREFIX/lib/linux-notch/linux_notch"
 cp -r "$ROOT/src/linux_notch" "$PREFIX/lib/linux-notch/"
 find "$PREFIX/lib/linux-notch" -name __pycache__ -type d -exec rm -rf {} +
+printf 'source\n' > "$PREFIX/lib/linux-notch/install-kind"
+chmod 644 "$PREFIX/lib/linux-notch/install-kind"
 
 cat > "$PREFIX/bin/linux-notch" <<EOF
 #!/bin/sh
@@ -54,8 +57,13 @@ cat > "$PREFIX/bin/linux-notch-face-daemon" <<EOF
 #!/bin/sh
 PYTHONPATH=$PREFIX/lib/linux-notch exec python3 -m linux_notch.tools.face_daemon "\$@"
 EOF
+cat > "$PREFIX/bin/linux-notch-update-helper" <<EOF
+#!/bin/sh
+PYTHONPATH=$PREFIX/lib/linux-notch exec python3 -m linux_notch.tools.update_helper "\$@"
+EOF
 chmod 755 "$PREFIX/bin/linux-notch" "$PREFIX/bin/notchctl" \
-  "$PREFIX/bin/linux-notch-face-daemon"
+  "$PREFIX/bin/linux-notch-face-daemon" \
+  "$PREFIX/bin/linux-notch-update-helper"
 
 sed "s|^Exec=linux-notch$|Exec=$PREFIX/bin/linux-notch|" \
   "$ROOT/data/linux-notch.desktop" \
@@ -79,6 +87,11 @@ install -Dm644 "$ROOT/THIRD-PARTY-NOTICES.md" \
   /usr/share/doc/linux-notch/THIRD-PARTY-NOTICES.md
 install -Dm644 "$ROOT/ASSET-ATTRIBUTION.md" \
   /usr/share/doc/linux-notch/ASSET-ATTRIBUTION.md
+install -Dm644 "$ROOT/data/linux-notch.svg" \
+  /usr/share/icons/hicolor/scalable/apps/linux-notch.svg
+if command -v gtk-update-icon-cache >/dev/null; then
+  gtk-update-icon-cache -q -t /usr/share/icons/hicolor
+fi
 
 say "installed. Run: linux-notch"
 say "Enable login autostart with: systemctl --user enable --now linux-notch.service"
